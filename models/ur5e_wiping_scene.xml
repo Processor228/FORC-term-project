@@ -1,0 +1,274 @@
+<mujoco model="ur5e_wiping_scene">
+  <compiler angle="radian" meshdir="../assets/universal_robots_ur5e/assets" autolimits="true"/>
+
+  <!-- 500 Hz control/simulation rate, matching real UR5e e-Series -->
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81"/>
+
+  <visual>
+    <quality shadowsize="4096" offsamples="8"/>
+    <headlight diffuse="0.44 0.47 0.52" ambient="0.16 0.18 0.22" specular="0.18 0.18 0.20"/>
+    <rgba haze="0.08 0.12 0.18 1" fog="0.08 0.12 0.18 1"/>
+    <map fogstart="5.0" fogend="14.0" znear="0.02"/>
+    <global azimuth="130" elevation="-20" offwidth="1600" offheight="1000" fovy="40"/>
+  </visual>
+
+  <default>
+    <default class="ur5e">
+      <material specular="0.55" shininess="0.35"/>
+      <joint axis="0 1 0" range="-6.28319 6.28319" armature="0.1" damping="0.0"/>
+      <default class="size3">
+        <default class="size3_limited">
+          <joint range="-3.1415 3.1415"/>
+        </default>
+      </default>
+      <default class="size1"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom type="capsule" group="3" contype="1" conaffinity="1"/>
+        <default class="eef_collision">
+          <geom type="cylinder"/>
+        </default>
+      </default>
+      <site size="0.003" rgba="0.9 0.3 0.2 0.6" group="4"/>
+    </default>
+  </default>
+
+  <asset>
+    <!-- Deep robotics studio skybox & reflective slate floor -->
+    <texture type="skybox" builtin="gradient" rgb1="0.19 0.27 0.38" rgb2="0.05 0.08 0.13" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge"
+             rgb1="0.17 0.22 0.29" rgb2="0.12 0.16 0.22" markrgb="0.28 0.36 0.46"
+             width="512" height="512"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="2.5 2.5" reflectance="0.18" specular="0.25"/>
+
+    <!-- Calibrated matte laboratory wiping plate texture (applied directly on table_top, zero z-fighting) -->
+    <texture type="2d" name="wipeplate_tex" builtin="checker" mark="edge"
+             rgb1="0.22 0.27 0.33" rgb2="0.20 0.25 0.31" markrgb="0.34 0.43 0.52"
+             width="256" height="256"/>
+    <material name="wipeplate_mat" texture="wipeplate_tex" texuniform="true" texrepeat="8 8"
+              specular="0.28" shininess="0.35" reflectance="0.08"/>
+
+    <!-- UR5e authentic finishes -->
+    <material class="ur5e" name="black" rgba="0.06 0.065 0.075 1" specular="0.4" shininess="0.3"/>
+    <material class="ur5e" name="jointgray" rgba="0.25 0.27 0.30 1" specular="0.5" shininess="0.35"/>
+    <material class="ur5e" name="linkgray" rgba="0.86 0.87 0.89 1" specular="0.65" shininess="0.45"/>
+    <material class="ur5e" name="urblue" rgba="0.32 0.62 0.84 1" specular="0.55" shininess="0.40"/>
+
+    <!-- Industrial workcell & CNC tool finishes -->
+    <material name="steel_dark" rgba="0.14 0.16 0.19 1" specular="0.45" shininess="0.4"/>
+    <material name="alu_brushed" rgba="0.66 0.70 0.74 1" specular="0.75" shininess="0.6"/>
+    <material name="alu_extrusion" rgba="0.46 0.50 0.55 1" specular="0.65" shininess="0.5"/>
+    <material name="rubber_black" rgba="0.09 0.10 0.11 1" specular="0.12" shininess="0.1"/>
+    <material name="ft_titanium" rgba="0.52 0.56 0.61 1" specular="0.8" shininess="0.65"/>
+    <material name="led_cyan" rgba="0.10 0.82 0.96 1" emission="0.45" specular="0.2"/>
+    <material name="wiper_pad_mat" rgba="0.92 0.42 0.16 1" specular="0.3" shininess="0.25"/>
+    <material name="target_mat" rgba="0.15 0.88 0.55 0.42" emission="0.25"/>
+
+    <mesh file="base_0.obj"/>
+    <mesh file="base_1.obj"/>
+    <mesh file="shoulder_0.obj"/>
+    <mesh file="shoulder_1.obj"/>
+    <mesh file="shoulder_2.obj"/>
+    <mesh file="upperarm_0.obj"/>
+    <mesh file="upperarm_1.obj"/>
+    <mesh file="upperarm_2.obj"/>
+    <mesh file="upperarm_3.obj"/>
+    <mesh file="forearm_0.obj"/>
+    <mesh file="forearm_1.obj"/>
+    <mesh file="forearm_2.obj"/>
+    <mesh file="forearm_3.obj"/>
+    <mesh file="wrist1_0.obj"/>
+    <mesh file="wrist1_1.obj"/>
+    <mesh file="wrist1_2.obj"/>
+    <mesh file="wrist2_0.obj"/>
+    <mesh file="wrist2_1.obj"/>
+    <mesh file="wrist2_2.obj"/>
+    <mesh file="wrist3.obj"/>
+  </asset>
+
+  <worldbody>
+    <!-- Balanced 3-point studio lighting -->
+    <light pos="1.3 -1.5 2.3" dir="-0.45 0.55 -0.80" diffuse="0.72 0.70 0.67" specular="0.35 0.35 0.35" castshadow="true"/>
+    <light pos="-1.4 1.3 1.8" dir="0.60 -0.45 -0.65" diffuse="0.28 0.34 0.44" specular="0.15 0.18 0.22" castshadow="false"/>
+    <light pos="0.45 0.0 2.6" dir="0 0 -1" diffuse="0.22 0.24 0.28" specular="0.10 0.10 0.10" castshadow="false"/>
+
+    <!-- Studio floor placed at waist-offset z = -0.75 m so UR5e base sits at z = 0 on an industrial pedestal -->
+    <geom name="floor" pos="0 0 -0.75" size="0 0 0.05" type="plane" material="groundplane" contype="1" conaffinity="1"/>
+
+    <!-- Well-framed studio cameras (centered on robot + workbench + 3D force arrow) -->
+    <camera name="overview" pos="1.18 -0.96 0.68" xyaxes="0.72 0.69 0.0 -0.23 0.24 0.943"/>
+    <camera name="side_contact" pos="0.48 -0.78 0.34" xyaxes="1.0 0.0 0.0 0.0 0.16 0.987"/>
+    <camera name="top_wiping" pos="0.48 0.0 1.05" xyaxes="0.0 1.0 0.0 -1.0 0.0 0.0"/>
+
+    <!-- Subtle translucent reference target sphere (visual only) -->
+    <body name="target_marker" mocap="true" pos="0.48 0.0 0.28">
+      <geom name="target_sphere" type="sphere" size="0.009" material="target_mat" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- Industrial UR5e Mounting Pedestal (z = -0.75 to 0.0, purely visual) -->
+    <body name="robot_pedestal" pos="0 0 0">
+      <geom type="cylinder" pos="0 0 -0.010" size="0.105 0.010" material="alu_brushed" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="0 0 -0.026" size="0.098 0.006" material="steel_dark" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="0 0 -0.036" size="0.099 0.003" material="led_cyan" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="0 0 -0.382" size="0.092 0.343" material="steel_dark" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 0 -0.732" size="0.20 0.20 0.014" material="steel_dark" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="-0.17 -0.17 -0.747" size="0.022 0.003" material="rubber_black" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="0.17 -0.17 -0.747" size="0.022 0.003" material="rubber_black" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="-0.17 0.17 -0.747" size="0.022 0.003" material="rubber_black" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="0.17 0.17 -0.747" size="0.022 0.003" material="rubber_black" contype="0" conaffinity="0"/>
+      <!-- Base flange bolts -->
+      <geom type="cylinder" pos="0.088 0.0 0.001" size="0.006 0.004" material="steel_dark" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="-0.088 0.0 0.001" size="0.006 0.004" material="steel_dark" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="0.0 0.088 0.001" size="0.006 0.004" material="steel_dark" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="0.0 -0.088 0.001" size="0.006 0.004" material="steel_dark" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- Static Aluminum-Extrusion Workbench Frame supporting the tilting wiping stage -->
+    <body name="workbench_base" pos="0.48 0.0 0.0">
+      <!-- Heavy lower deck & extruded aluminum frame (z = -0.75 to 0.11) -->
+      <geom type="box" pos="0 0 0.095" size="0.25 0.31 0.015" material="steel_dark" contype="0" conaffinity="0"/>
+      <!-- Precision central stage column under the adjustable wiping platen -->
+      <geom type="cylinder" pos="0 0 0.135" size="0.055 0.030" material="alu_brushed" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="0 0 0.165" size="0.036 0.015" material="steel_dark" contype="0" conaffinity="0"/>
+      <!-- 4 Extruded aluminum corner legs -->
+      <geom type="box" pos="-0.22 -0.28 -0.325" size="0.020 0.020 0.415" material="alu_extrusion" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0.22 -0.28 -0.325" size="0.020 0.020 0.415" material="alu_extrusion" contype="0" conaffinity="0"/>
+      <geom type="box" pos="-0.22 0.28 -0.325" size="0.020 0.020 0.415" material="alu_extrusion" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0.22 0.28 -0.325" size="0.020 0.020 0.415" material="alu_extrusion" contype="0" conaffinity="0"/>
+      <!-- Structural crossbars -->
+      <geom type="box" pos="0 -0.28 -0.58" size="0.21 0.016 0.016" material="alu_extrusion" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 0.28 -0.58" size="0.21 0.016 0.016" material="alu_extrusion" contype="0" conaffinity="0"/>
+      <geom type="box" pos="-0.22 0 -0.58" size="0.016 0.27 0.016" material="alu_extrusion" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0.22 0 -0.58" size="0.016 0.27 0.016" material="alu_extrusion" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 -0.28 0.065" size="0.21 0.016 0.016" material="alu_extrusion" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 0.28 0.065" size="0.21 0.016 0.016" material="alu_extrusion" contype="0" conaffinity="0"/>
+      <geom type="box" pos="-0.22 0 0.065" size="0.016 0.27 0.016" material="alu_extrusion" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0.22 0 0.065" size="0.016 0.27 0.016" material="alu_extrusion" contype="0" conaffinity="0"/>
+      <!-- Rubber leveling feet -->
+      <geom type="cylinder" pos="-0.22 -0.28 -0.744" size="0.026 0.006" material="rubber_black" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="0.22 -0.28 -0.744" size="0.026 0.006" material="rubber_black" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="-0.22 0.28 -0.744" size="0.026 0.006" material="rubber_black" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="0.22 0.28 -0.744" size="0.026 0.006" material="rubber_black" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- Configurable height/tilt wiping platen: top surface sits at exact nominal z = 0.200 m -->
+    <body name="wiping_table" pos="0.48 0.0 0.18" quat="1 0 0 0">
+      <!-- Exact same collision box geometry & contact physics as before -->
+      <geom name="table_top" type="box" size="0.22 0.28 0.02" material="wipeplate_mat"
+            friction="0.12 0.005 0.0001" solref="0.025 1.0" solimp="0.01 0.95 0.003 0.5 2"
+            contype="1" conaffinity="1"/>
+      <!-- Brushed aluminum bezel frame flush around the wiping plate (visual only) -->
+      <geom type="box" pos="-0.227 0 0" size="0.007 0.294 0.021" material="alu_brushed" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0.227 0 0" size="0.007 0.294 0.021" material="alu_brushed" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 -0.287 0" size="0.220 0.007 0.021" material="alu_brushed" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 0.287 0" size="0.220 0.007 0.021" material="alu_brushed" contype="0" conaffinity="0"/>
+      <!-- Stage gimbal mount underneath platen -->
+      <geom type="cylinder" pos="0 0 -0.025" size="0.068 0.006" material="steel_dark" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- UR5e Manipulator (100% official MuJoCo Menagerie kinematics & inertias, torque-controlled) -->
+    <body name="base" quat="0 0 0 -1" childclass="ur5e">
+      <inertial mass="4.0" pos="0 0 0" diaginertia="0.00443333156 0.00443333156 0.0072"/>
+      <geom mesh="base_0" material="black" class="visual"/>
+      <geom mesh="base_1" material="jointgray" class="visual"/>
+      <body name="shoulder_link" pos="0 0 0.163">
+        <inertial mass="3.7" pos="0 0 0" diaginertia="0.0102675 0.0102675 0.00666"/>
+        <joint name="shoulder_pan_joint" class="size3" axis="0 0 1"/>
+        <geom mesh="shoulder_0" material="urblue" class="visual"/>
+        <geom mesh="shoulder_1" material="black" class="visual"/>
+        <geom mesh="shoulder_2" material="jointgray" class="visual"/>
+        <geom class="collision" size="0.06 0.06" pos="0 0 -0.04"/>
+        <body name="upper_arm_link" pos="0 0.138 0" quat="1 0 1 0">
+          <inertial mass="8.393" pos="0 0 0.2125" diaginertia="0.133886 0.133886 0.0151074"/>
+          <joint name="shoulder_lift_joint" class="size3"/>
+          <geom mesh="upperarm_0" material="linkgray" class="visual"/>
+          <geom mesh="upperarm_1" material="black" class="visual"/>
+          <geom mesh="upperarm_2" material="jointgray" class="visual"/>
+          <geom mesh="upperarm_3" material="urblue" class="visual"/>
+          <geom class="collision" pos="0 -0.04 0" quat="1 1 0 0" size="0.06 0.06"/>
+          <geom class="collision" size="0.05 0.2" pos="0 0 0.2"/>
+          <body name="forearm_link" pos="0 -0.131 0.425">
+            <inertial mass="2.275" pos="0 0 0.196" diaginertia="0.0311796 0.0311796 0.004095"/>
+            <joint name="elbow_joint" class="size3_limited"/>
+            <geom mesh="forearm_0" material="urblue" class="visual"/>
+            <geom mesh="forearm_1" material="linkgray" class="visual"/>
+            <geom mesh="forearm_2" material="black" class="visual"/>
+            <geom mesh="forearm_3" material="jointgray" class="visual"/>
+            <geom class="collision" pos="0 0.08 0" quat="1 1 0 0" size="0.055 0.06"/>
+            <geom class="collision" size="0.038 0.19" pos="0 0 0.2"/>
+            <body name="wrist_1_link" pos="0 0 0.392" quat="1 0 1 0">
+              <inertial mass="1.219" pos="0 0.127 0" diaginertia="0.0025599 0.0025599 0.0021942"/>
+              <joint name="wrist_1_joint" class="size1"/>
+              <geom mesh="wrist1_0" material="black" class="visual"/>
+              <geom mesh="wrist1_1" material="urblue" class="visual"/>
+              <geom mesh="wrist1_2" material="jointgray" class="visual"/>
+              <geom class="collision" pos="0 0.05 0" quat="1 1 0 0" size="0.04 0.07"/>
+              <body name="wrist_2_link" pos="0 0.127 0">
+                <inertial mass="1.219" pos="0 0 0.1" diaginertia="0.0025599 0.0025599 0.0021942"/>
+                <joint name="wrist_2_joint" axis="0 0 1" class="size1"/>
+                <geom mesh="wrist2_0" material="black" class="visual"/>
+                <geom mesh="wrist2_1" material="urblue" class="visual"/>
+                <geom mesh="wrist2_2" material="jointgray" class="visual"/>
+                <geom class="collision" size="0.04 0.06" pos="0 0 0.04"/>
+                <geom class="collision" pos="0 0.02 0.1" quat="1 1 0 0" size="0.04 0.04"/>
+                <body name="wrist_3_link" pos="0 0 0.1">
+                  <inertial mass="0.1889" pos="0 0.0771683 0" quat="1 0 0 1"
+                    diaginertia="0.000132134 9.90863e-05 9.90863e-05"/>
+                  <joint name="wrist_3_joint" class="size1"/>
+                  <geom material="linkgray" mesh="wrist3" class="visual"/>
+                  <geom class="eef_collision" pos="0 0.08 0" quat="1 1 0 0" size="0.04 0.02"/>
+                  <site name="attachment_site" pos="0 0.1 0" quat="-1 1 0 0"/>
+
+                  <!-- Industrial ATI-style F/T sensor collar + compliant wiping probe (exact 0.25 kg inertia & 0.115 m tip) -->
+                  <body name="wiping_tool" pos="0 0.1 0" quat="-1 1 0 0">
+                    <inertial mass="0.25" pos="0 0 0.05" diaginertia="0.0003 0.0003 0.0001"/>
+                    <site name="ft_sensor_site" pos="0 0 0" size="0.004" rgba="0.2 0.8 0.2 0.8"/>
+                    <!-- ATI-style machined F/T collar + LED status ring -->
+                    <geom name="ft_collar" type="cylinder" pos="0 0 0.011" size="0.036 0.011"
+                          material="ft_titanium" contype="0" conaffinity="0"/>
+                    <geom name="ft_led" type="cylinder" pos="0 0 0.0235" size="0.0365 0.002"
+                          material="led_cyan" contype="0" conaffinity="0"/>
+                    <geom name="tool_adapter" type="cylinder" pos="0 0 0.034" size="0.024 0.009"
+                          material="steel_dark" contype="0" conaffinity="0"/>
+                    <geom name="tool_shaft" type="cylinder" pos="0 0 0.060" size="0.012 0.018"
+                          material="alu_brushed" contype="0" conaffinity="0"/>
+                    <geom name="pad_retainer" type="cylinder" pos="0 0 0.081" size="0.019 0.006"
+                          material="steel_dark" contype="0" conaffinity="0"/>
+                    <!-- Exact same contact sphere physics (center z=0.095, r=0.020 -> apex z=0.115) -->
+                    <geom name="ee_tip_geom" type="sphere" pos="0 0 0.095" size="0.020"
+                          material="wiper_pad_mat"
+                          friction="0.12 0.005 0.0001" solref="0.025 1.0" solimp="0.01 0.95 0.003 0.5 2"
+                          contype="1" conaffinity="1"/>
+                    <!-- Contact apex site: touches table when z_ee_tip == z_table_top -->
+                    <site name="ee_tip" pos="0 0 0.115" size="0.004" rgba="1 0.9 0.1 0.9"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <!-- Direct joint torque actuators with authentic UR5e torque limits -->
+  <actuator>
+    <motor name="shoulder_pan" joint="shoulder_pan_joint" gear="1" ctrlrange="-150 150"/>
+    <motor name="shoulder_lift" joint="shoulder_lift_joint" gear="1" ctrlrange="-150 150"/>
+    <motor name="elbow" joint="elbow_joint" gear="1" ctrlrange="-150 150"/>
+    <motor name="wrist_1" joint="wrist_1_joint" gear="1" ctrlrange="-28 28"/>
+    <motor name="wrist_2" joint="wrist_2_joint" gear="1" ctrlrange="-28 28"/>
+    <motor name="wrist_3" joint="wrist_3_joint" gear="1" ctrlrange="-28 28"/>
+  </actuator>
+
+  <sensor>
+    <force name="wrist_force" site="ft_sensor_site"/>
+    <torque name="wrist_torque" site="ft_sensor_site"/>
+  </sensor>
+
+  <keyframe>
+    <key name="home" qpos="2.85867 -1.61789 1.85618 -1.80909 -1.5708 -1.85372"/>
+  </keyframe>
+</mujoco>

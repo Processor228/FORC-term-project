@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+results/_html_build/
+results/data/*.npz
+.DS_Store
+Thumbs.db

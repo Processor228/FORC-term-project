@@ -1,0 +1,380 @@
+{
+  "exp1_wiping": {
+    "nominal_flat": {
+      "stiff_osc": {
+        "free_3d_rmse_mm": 0.08,
+        "free_z_rmse_mm": 0.02,
+        "wipe_xy_rmse_mm": 0.4,
+        "peak_fz_N": 10.8,
+        "mean_wipe_fz_N": 8.98,
+        "std_wipe_fz_N": 0.67,
+        "contact_maintained_pct": 100.0,
+        "torque_sat_pct": 0.0,
+        "wrist_vs_true_fz_rmse_N": 0.002
+      },
+      "fixed_impedance": {
+        "free_3d_rmse_mm": 6.32,
+        "free_z_rmse_mm": 5.14,
+        "wipe_xy_rmse_mm": 5.02,
+        "peak_fz_N": 13.35,
+        "mean_wipe_fz_N": 10.32,
+        "std_wipe_fz_N": 0.87,
+        "contact_maintained_pct": 100.0,
+        "torque_sat_pct": 0.0,
+        "wrist_vs_true_fz_rmse_N": 0.002
+      },
+      "hybrid_force": {
+        "free_3d_rmse_mm": 0.12,
+        "free_z_rmse_mm": 0.03,
+        "wipe_xy_rmse_mm": 0.58,
+        "peak_fz_N": 19.05,
+        "mean_wipe_fz_N": 10.04,
+        "std_wipe_fz_N": 0.34,
+        "contact_maintained_pct": 100.0,
+        "torque_sat_pct": 0.0,
+        "wrist_vs_true_fz_rmse_N": 0.002
+      },
+      "stable_vic": {
+        "free_3d_rmse_mm": 3.96,
+        "free_z_rmse_mm": 1.46,
+        "wipe_xy_rmse_mm": 5.02,
+        "peak_fz_N": 13.35,
+        "mean_wipe_fz_N": 10.32,
+        "std_wipe_fz_N": 0.87,
+        "contact_maintained_pct": 100.0,
+        "torque_sat_pct": 0.0,
+        "wrist_vs_true_fz_rmse_N": 0.002
+      }
+    },
+    "shifted_15mm": {
+      "stiff_osc": {
+        "free_3d_rmse_mm": 0.08,
+        "free_z_rmse_mm": 0.02,
+        "wipe_xy_rmse_mm": 10.84,
+        "peak_fz_N": 63.79,
+        "mean_wipe_fz_N": 58.75,
+        "std_wipe_fz_N": 3.41,
+        "contact_maintained_pct": 100.0,
+        "torque_sat_pct": 0.0,
+        "wrist_vs_true_fz_rmse_N": 0.002
+      },
+      "fixed_impedance": {
+        "free_3d_rmse_mm": 6.32,
+        "free_z_rmse_mm": 5.14,
+        "wipe_xy_rmse_mm": 5.12,
+        "peak_fz_N": 27.26,
+        "mean_wipe_fz_N": 14.05,
+        "std_wipe_fz_N": 0.78,
+        "contact_maintained_pct": 100.0,
+        "torque_sat_pct": 0.0,
+        "wrist_vs_true_fz_rmse_N": 0.002
+      },
+      "hybrid_force": {
+        "free_3d_rmse_mm": 0.12,
+        "free_z_rmse_mm": 0.03,
+        "wipe_xy_rmse_mm": 6.03,
+        "peak_fz_N": 22.42,
+        "mean_wipe_fz_N": 10.03,
+        "std_wipe_fz_N": 0.33,
+        "contact_maintained_pct": 100.0,
+        "torque_sat_pct": 0.0,
+        "wrist_vs_true_fz_rmse_N": 0.002
+      },
+      "stable_vic": {
+        "free_3d_rmse_mm": 3.96,
+        "free_z_rmse_mm": 1.46,
+        "wipe_xy_rmse_mm": 5.12,
+        "peak_fz_N": 28.23,
+        "mean_wipe_fz_N": 14.05,
+        "std_wipe_fz_N": 0.78,
+        "contact_maintained_pct": 100.0,
+        "torque_sat_pct": 0.0,
+        "wrist_vs_true_fz_rmse_N": 0.002
+      }
+    },
+    "tilted_5deg": {
+      "stiff_osc": {
+        "free_3d_rmse_mm": 0.08,
+        "free_z_rmse_mm": 0.02,
+        "wipe_xy_rmse_mm": 3.09,
+        "peak_fz_N": 34.26,
+        "mean_wipe_fz_N": 10.98,
+        "std_wipe_fz_N": 13.18,
+        "contact_maintained_pct": 49.0,
+        "torque_sat_pct": 0.0,
+        "wrist_vs_true_fz_rmse_N": 0.019
+      },
+      "fixed_impedance": {
+        "free_3d_rmse_mm": 6.32,
+        "free_z_rmse_mm": 5.14,
+        "wipe_xy_rmse_mm": 5.32,
+        "peak_fz_N": 13.77,
+        "mean_wipe_fz_N": 10.13,
+        "std_wipe_fz_N": 1.34,
+        "contact_maintained_pct": 100.0,
+        "torque_sat_pct": 0.0,
+        "wrist_vs_true_fz_rmse_N": 0.012
+      },
+      "hybrid_force": {
+        "free_3d_rmse_mm": 0.12,
+        "free_z_rmse_mm": 0.03,
+        "wipe_xy_rmse_mm": 2.36,
+        "peak_fz_N": 17.15,
+        "mean_wipe_fz_N": 10.1,
+        "std_wipe_fz_N": 0.48,
+        "contact_maintained_pct": 100.0,
+        "torque_sat_pct": 0.0,
+        "wrist_vs_true_fz_rmse_N": 0.011
+      },
+      "stable_vic": {
+        "free_3d_rmse_mm": 3.96,
+        "free_z_rmse_mm": 1.46,
+        "wipe_xy_rmse_mm": 5.32,
+        "peak_fz_N": 13.77,
+        "mean_wipe_fz_N": 10.13,
+        "std_wipe_fz_N": 1.34,
+        "contact_maintained_pct": 100.0,
+        "torque_sat_pct": 0.0,
+        "wrist_vs_true_fz_rmse_N": 0.012
+      }
+    }
+  },
+  "exp2_hookes_law": {
+    "summary": {
+      "kp_100": {
+        "theoretical_slope_N_per_m": 100.0,
+        "measured_slope_N_per_m": 100.0,
+        "slope_error_pct": 0.002,
+        "r_squared": 1.0,
+        "max_wrist_sensor_err_N": 0.0
+      },
+      "kp_250": {
+        "theoretical_slope_N_per_m": 250.0,
+        "measured_slope_N_per_m": 250.0,
+        "slope_error_pct": 0.0,
+        "r_squared": 1.0,
+        "max_wrist_sensor_err_N": 0.0
+      },
+      "kp_500": {
+        "theoretical_slope_N_per_m": 500.0,
+        "measured_slope_N_per_m": 500.0,
+        "slope_error_pct": 0.0,
+        "r_squared": 1.0,
+        "max_wrist_sensor_err_N": 0.0
+      }
+    },
+    "points": [
+      {
+        "kp_z": 100.0,
+        "dz_cmd_mm": 5.0,
+        "dz_eff_mm": 4.653,
+        "f_true_N": 0.465,
+        "f_wrist_N": 0.465,
+        "f_theory_N": 0.465,
+        "rel_err_pct": 0.065
+      },
+      {
+        "kp_z": 100.0,
+        "dz_cmd_mm": 10.0,
+        "dz_eff_mm": 9.582,
+        "f_true_N": 0.958,
+        "f_wrist_N": 0.958,
+        "f_theory_N": 0.958,
+        "rel_err_pct": 0.004
+      },
+      {
+        "kp_z": 100.0,
+        "dz_cmd_mm": 15.0,
+        "dz_eff_mm": 14.539,
+        "f_true_N": 1.454,
+        "f_wrist_N": 1.454,
+        "f_theory_N": 1.454,
+        "rel_err_pct": 0.001
+      },
+      {
+        "kp_z": 100.0,
+        "dz_cmd_mm": 20.0,
+        "dz_eff_mm": 19.508,
+        "f_true_N": 1.951,
+        "f_wrist_N": 1.951,
+        "f_theory_N": 1.951,
+        "rel_err_pct": 0.001
+      },
+      {
+        "kp_z": 100.0,
+        "dz_cmd_mm": 25.0,
+        "dz_eff_mm": 24.482,
+        "f_true_N": 2.448,
+        "f_wrist_N": 2.448,
+        "f_theory_N": 2.448,
+        "rel_err_pct": 0.001
+      },
+      {
+        "kp_z": 250.0,
+        "dz_cmd_mm": 5.0,
+        "dz_eff_mm": 4.565,
+        "f_true_N": 1.141,
+        "f_wrist_N": 1.141,
+        "f_theory_N": 1.141,
+        "rel_err_pct": 0.005
+      },
+      {
+        "kp_z": 250.0,
+        "dz_cmd_mm": 10.0,
+        "dz_eff_mm": 9.486,
+        "f_true_N": 2.371,
+        "f_wrist_N": 2.371,
+        "f_theory_N": 2.371,
+        "rel_err_pct": 0.001
+      },
+      {
+        "kp_z": 250.0,
+        "dz_cmd_mm": 15.0,
+        "dz_eff_mm": 14.436,
+        "f_true_N": 3.609,
+        "f_wrist_N": 3.609,
+        "f_theory_N": 3.609,
+        "rel_err_pct": 0.0
+      },
+      {
+        "kp_z": 250.0,
+        "dz_cmd_mm": 20.0,
+        "dz_eff_mm": 19.399,
+        "f_true_N": 4.85,
+        "f_wrist_N": 4.85,
+        "f_theory_N": 4.85,
+        "rel_err_pct": 0.0
+      },
+      {
+        "kp_z": 250.0,
+        "dz_cmd_mm": 25.0,
+        "dz_eff_mm": 24.369,
+        "f_true_N": 6.092,
+        "f_wrist_N": 6.092,
+        "f_theory_N": 6.092,
+        "rel_err_pct": 0.0
+      },
+      {
+        "kp_z": 500.0,
+        "dz_cmd_mm": 5.0,
+        "dz_eff_mm": 4.492,
+        "f_true_N": 2.246,
+        "f_wrist_N": 2.246,
+        "f_theory_N": 2.246,
+        "rel_err_pct": 0.001
+      },
+      {
+        "kp_z": 500.0,
+        "dz_cmd_mm": 10.0,
+        "dz_eff_mm": 9.403,
+        "f_true_N": 4.701,
+        "f_wrist_N": 4.701,
+        "f_theory_N": 4.702,
+        "rel_err_pct": 0.0
+      },
+      {
+        "kp_z": 500.0,
+        "dz_cmd_mm": 15.0,
+        "dz_eff_mm": 14.347,
+        "f_true_N": 7.174,
+        "f_wrist_N": 7.174,
+        "f_theory_N": 7.174,
+        "rel_err_pct": 0.0
+      },
+      {
+        "kp_z": 500.0,
+        "dz_cmd_mm": 20.0,
+        "dz_eff_mm": 19.306,
+        "f_true_N": 9.653,
+        "f_wrist_N": 9.653,
+        "f_theory_N": 9.653,
+        "rel_err_pct": 0.0
+      },
+      {
+        "kp_z": 500.0,
+        "dz_cmd_mm": 25.0,
+        "dz_eff_mm": 24.273,
+        "f_true_N": 12.136,
+        "f_wrist_N": 12.136,
+        "f_theory_N": 12.136,
+        "rel_err_pct": 0.0
+      }
+    ]
+  },
+  "exp3_vic_stability": {
+    "fixed_low_k": {
+      "init_err_mm": 40.0,
+      "peak_err_mm": 40.0,
+      "final_1s_rms_mm": 0.01,
+      "amp_growth_ratio": 1.0,
+      "peak_H_mech_J": 0.0641,
+      "final_H_mech_J": 0.0,
+      "peak_V_alpha_J": 0.0849,
+      "final_V_alpha_J": 0.0,
+      "min_e_tank_J": 0.05,
+      "stable": true
+    },
+    "naive_vic": {
+      "init_err_mm": 40.0,
+      "peak_err_mm": 455.05,
+      "final_1s_rms_mm": 294.84,
+      "amp_growth_ratio": 11.38,
+      "peak_H_mech_J": 124.688,
+      "final_H_mech_J": 14.53229,
+      "peak_V_alpha_J": 124.9421,
+      "final_V_alpha_J": 15.32279,
+      "min_e_tank_J": -426.4379,
+      "stable": false
+    },
+    "lyapunov_vic": {
+      "init_err_mm": 40.0,
+      "peak_err_mm": 40.0,
+      "final_1s_rms_mm": 0.0,
+      "amp_growth_ratio": 1.0,
+      "peak_H_mech_J": 0.0931,
+      "final_H_mech_J": 0.0,
+      "peak_V_alpha_J": 0.0853,
+      "final_V_alpha_J": 0.0,
+      "min_e_tank_J": 0.02,
+      "stable": true
+    },
+    "tank_vic": {
+      "init_err_mm": 40.0,
+      "peak_err_mm": 40.0,
+      "final_1s_rms_mm": 0.0,
+      "amp_growth_ratio": 1.0,
+      "peak_H_mech_J": 0.0823,
+      "final_H_mech_J": 0.0,
+      "peak_V_alpha_J": 0.1029,
+      "final_V_alpha_J": 0.0,
+      "min_e_tank_J": 0.002,
+      "stable": true
+    }
+  },
+  "exp4_nullspace": {
+    "none": {
+      "ee_pos_rmse_mm": 0.64,
+      "ee_pos_max_mm": 3.147,
+      "mean_accel_leak_m_s2": 0.0,
+      "max_accel_leak_m_s2": 0.0,
+      "max_consistency_norm": 0.0,
+      "mean_q_null_err_rad": 0.765
+    },
+    "kinematic": {
+      "ee_pos_rmse_mm": 18.32,
+      "ee_pos_max_mm": 35.391,
+      "mean_accel_leak_m_s2": 6.280328,
+      "max_accel_leak_m_s2": 13.839013,
+      "max_consistency_norm": 1.896,
+      "mean_q_null_err_rad": 0.421
+    },
+    "dynamic": {
+      "ee_pos_rmse_mm": 1.797,
+      "ee_pos_max_mm": 5.736,
+      "mean_accel_leak_m_s2": 0.0,
+      "max_accel_leak_m_s2": 1e-06,
+      "max_consistency_norm": 6.745e-08,
+      "mean_q_null_err_rad": 0.431
+    }
+  }
+}
